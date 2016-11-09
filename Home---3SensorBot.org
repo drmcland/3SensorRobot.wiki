@@ -30,17 +30,13 @@ I did this to troubleshoot as I went
 #define echoPinRight A5 // Echo Pin
 #define trigPinRight A4 // Trigger Pin
 
-
 // Sensor Left
 #define echoPinLeft A3 // Echo Pin
 #define trigPinLeft A2 // Trigger Pin
 
-
 // Sensor Center
 #define echoPinCenter A1 // Echo Pin
 #define trigPinCenter A0 // Trigger Pin
-
-
 
 int maximumRange = 200; // Maximum range needed
 int minimumRange = 0; // Minimum range needed
@@ -57,12 +53,9 @@ int blk = 0;
 #include <MotorDriver.h>
 MotorDriver motor;
 
-
-
-
 void setup() {
  Serial.begin (9600);
- //Right Sensor
+//Right Sensor
  pinMode(trigPinRight, OUTPUT);
  pinMode(echoPinRight, INPUT);
 
@@ -73,13 +66,13 @@ void setup() {
 // Center Sensor
  pinMode(trigPinCenter, OUTPUT);
  pinMode(echoPinCenter, INPUT);
-
-motor.begin();   //Inits the motor driver
-
+ motor.begin();   //Inits the motor driver
  }
+
 void checkDistanceRight() {
-/* The following trigPin/echoPin cycle is used to determine the
- distance of the nearest object by bouncing soundwaves off of it. */ 
+// The following trigPin/echoPin cycle is used to determine the
+// distance of the nearest object by bouncing soundwaves off of it.
+ 
  analogWrite(trigPinRight, 0); 
  delayMicroseconds(2); 
 
@@ -93,13 +86,11 @@ void checkDistanceRight() {
  distance = duration/58.2;
  
  if (distance >= maximumRange || distance <= minimumRange){
- /* Send a negative number to computer and Turn LED ON 
- to indicate "out of range" */
- // Serial.println("-1"); //DEBUG UN REMARK
+// Serial.println("-1"); //DEBUG UN REMARK
  }
- else {
- /* Send the distance to the computer using Serial protocol, and
- turn LED OFF to indicate successful reading. */
+
+ else
+ {
  //Serial.println(distance); //DEBUG UN REMARK
  //Delay 50ms before next reading.
  rightDistance = (distance + 0);
@@ -108,8 +99,8 @@ void checkDistanceRight() {
 }
 
 void checkDistanceLeft() {
-/* The following trigPin/echoPin cycle is used to determine the
- distance of the nearest object by bouncing soundwaves off of it. */ 
+// The following trigPin/echoPin cycle is used to determine the
+// distance of the nearest object by bouncing soundwaves off of it. 
  analogWrite(trigPinLeft, 0); 
  delayMicroseconds(2); 
 
@@ -128,18 +119,16 @@ void checkDistanceLeft() {
  // Serial.println("-1"); //DEBUG UN REMARK
  }
  else {
- /* Send the distance to the computer using Serial protocol, and
- turn LED OFF to indicate successful reading. */
- //Serial.println(distance); //DEBUG UN REMARK
- //Delay 50ms before next reading.
+//Serial.println(distance); //DEBUG UN REMARK
+//Delay 50ms before next reading.
  leftDistance = (distance + 0);
  delay(10);
  }
 }
 
 void checkDistanceCenter() {
-/* The following trigPin/echoPin cycle is used to determine the
- distance of the nearest object by bouncing soundwaves off of it. */ 
+// The following trigPin/echoPin cycle is used to determine the
+// distance of the nearest object by bouncing sound waves off of it. 
  analogWrite(trigPinCenter, 0); 
  delayMicroseconds(2); 
 
@@ -153,15 +142,12 @@ void checkDistanceCenter() {
  distance = duration/58.2;
  
  if (distance >= maximumRange || distance <= minimumRange){
- /* Send a negative number to computer and Turn LED ON 
- to indicate "out of range" */
  // Serial.println("-1"); //DEBUG UN REMARK
  }
- else {
- /* Send the distance to the computer using Serial protocol, and
- turn LED OFF to indicate successful reading. */
+ else
+ {
  //Serial.println(distance); //DEBUG UN REMARK
- //Delay 50ms before next reading.
+ //Delay 50ms before next reading
  centerDistance = (distance + 0);
  delay(10); //changed from 50
  }
